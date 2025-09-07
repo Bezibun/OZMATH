@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ozmath</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #0ea5e9; }
+    body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    html { scroll-behavior: smooth; }
+
+    /* navbar: sticky and immediate (no transition) */
+    .navbar { transition: none; background: white; } /* always white and no transition */
+
+    /* nav link default and active */
+    .nav-link { color: #0f172a; /* slate-900 */ }
+    .nav-active { color: var(--primary) !important; font-weight: 600; }
+
+    /* anchor offset so section content won't hide under fixed navbar */
+    section[id], header[id] { scroll-margin-top: 84px; } /* adjust if navbar height changes */
+
+    /* reveal (kept for content) */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* card hover */
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,6,23,0.06); }
+
+    /* mobile filter horizontal scrolling */
+    .filter-row { display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; }
+    .filter-row::-webkit-scrollbar { height:6px; }
+    .filter-row::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.06); border-radius:999px; }
+
+    /* ensure filter buttons are clearly clickable */
+    .filter-btn { cursor: pointer; pointer-events: auto; }
+
+    /* make sections exactly 100vh */
+    header#home, section#about, section#fitur { height: 100vh; min-height: 100vh; display: block; }
+
+    /* small responsive tweaks */
+    @media (max-width: 640px) {
+      header#home, section#about, section#fitur { padding-top: 4rem; padding-bottom: 2rem; }
+    }
+        /* make sections exactly 100vh */
+    header#home, section#about, section#fitur { 
+      height: 100vh; 
+      min-height: 100vh; 
+      display: block; 
+    }
+
+    /* small responsive tweaks */
+    @media (max-width: 640px) {
+      header#home, section#about, section#fitur { 
+        height: auto;          /* ✅ biar menyesuaikan konten */
+        min-height: auto;      /* ✅ jangan pakai fixed vh */
+        padding-top: 4rem; 
+        padding-bottom: 2rem; 
+      }
+    }
+
+  </style>
+</head>
+<body class="bg-white text-slate-800">
+
+  <!-- NAVBAR (sticky, white, no animation) -->
+  <nav id="navbar" class="navbar fixed top-0 left-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-16">
+      <a href="#home" id="logo" class="font-extrabold text-2xl text-slate-900">OZMATH</a>
+
+      <!-- desktop menu -->
+      <ul id="menu" class="hidden md:flex gap-8 items-center">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#fitur" class="nav-link">Fitur Kursus</a></li>
+      </ul>
+
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#fitur" id="cta" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Mulai Belajar</a>
+      </div>
+
+      <!-- hamburger (simple) -->
+      <button id="hamburger" aria-label="Buka menu" class="md:hidden text-slate-900 p-2 rounded-md focus:outline-none">
+        <svg id="hamburgerIcon" width="22" height="18" viewBox="0 0 22 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="22" height="2" rx="1" fill="currentColor"></rect>
+          <rect y="8" width="22" height="2" rx="1" fill="currentColor"></rect>
+          <rect y="16" width="22" height="2" rx="1" fill="currentColor"></rect>
+        </svg>
+      </button>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden fixed inset-x-4 top-20 bg-white rounded-xl shadow-lg p-6 z-40">
+      <nav class="flex flex-col gap-4">
+        <a href="#home" class="mobile-nav text-slate-900">Home</a>
+        <a href="#about" class="mobile-nav text-slate-900">About</a>
+        <a href="#fitur" class="mobile-nav text-slate-900">Fitur Kursus</a>
+        <a href="#fitur" class="mt-2 inline-block px-4 py-2 bg-blue-600 text-white rounded-lg text-center">Mulai Belajar</a>
+      </nav>
+    </div>
+  </nav>
+
+  <!-- HERO / HOME (100vh) -->
+  <header id="home" class="pt-16">
+    <section class="relative h-full bg-gradient-to-b from-sky-50 to-white flex items-center">
+      <div class="max-w-7xl mx-auto px-6 w-full flex flex-col-reverse md:flex-row items-center gap-10">
+        <div class="w-full md:w-1/2 reveal">
+          <p class="inline-block rounded-full bg-blue-100 text-blue-700 px-3 py-1 text-sm font-medium mb-4">Kursus Matematika • Gratis • Semua Jenjang</p>
+          <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-4">Kuasai Matematika dengan Metode Praktis & Interaktif</h1>
+          <p class="text-slate-600 mb-6 max-w-xl">Ratusan modul, latihan, dan video penjelasan yang disusun bertahap untuk SD, SMP, SMA, dan persiapan UTBK — semua gratis.</p>
+          <div class="flex gap-4">
+            <a href="#fitur" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold">Lihat Kursus</a>
+            <a href="#about" class="px-6 py-3 border border-slate-200 rounded-lg text-slate-800">Kenapa Kami?</a>
+          </div>
+        </div>
+
+        <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+          <div class="bg-white rounded-2xl p-6 w-full max-w-md transform card-hover reveal shadow-sm">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-14 h-14 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 font-semibold">∑</div>
+              <div>
+                <h4 class="font-semibold text-slate-900">Kursus Matematika Inti</h4>
+                <p class="text-sm text-slate-500">Dasar → Lanjut → Soal UTBK</p>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-blue-500 rounded-full" style="width:38%"></div>
+              </div>
+              <p class="text-xs text-slate-400 mt-2">Rata-rata progress pengguna: 38%</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center text-xs text-slate-600">
+              <div><div class="font-semibold text-slate-900">120+</div><div>Modul</div></div>
+              <div><div class="font-semibold text-slate-900">900+</div><div>Latihan</div></div>
+              <div><div class="font-semibold text-slate-900">Free</div><div>All Jenjang</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </header>
+
+  <!-- ABOUT (100vh) -->
+  <section id="about" class="py-0">
+    <div class="h-full max-w-7xl mx-auto px-6 flex flex-col justify-center">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl font-bold">Tentang Kursus Ini</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto mt-3">Platform ini dibuat untuk membuat pembelajaran matematika lebih terstruktur, praktis, dan bisa diakses siapa saja tanpa biaya. Metode kami memadukan video singkat, latihan interaktif, dan pembahasan langkah demi langkah.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-lg p-6 shadow-sm card-hover reveal">
+          <div class="w-12 h-12 flex items-center justify-center rounded-md bg-blue-50 text-blue-600 mb-3">📚</div>
+          <h4 class="font-semibold mb-2">Materi Bertahap</h4>
+          <p class="text-sm text-slate-500">Setiap topik dibagi dari dasar sampai aplikasi agar mudah dipahami.</p>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm card-hover reveal">
+          <div class="w-12 h-12 flex items-center justify-center rounded-md bg-blue-50 text-blue-600 mb-3">🧭</div>
+          <h4 class="font-semibold mb-2">Latihan Interaktif</h4>
+          <p class="text-sm text-slate-500">Latihan soal disertai pembahasan otomatis untuk evaluasi cepat.</p>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm card-hover reveal">
+          <div class="w-12 h-12 flex items-center justify-center rounded-md bg-blue-50 text-blue-600 mb-3">🎓</div>
+          <h4 class="font-semibold mb-2">Sertifikat Gratis</h4>
+          <p class="text-sm text-slate-500">Dapat sertifikat setelah menyelesaikan modul tertentu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITUR KURSUS (100vh) -->
+  <section id="fitur" class="py-0 bg-slate-50">
+    <div class="h-full max-w-7xl mx-auto px-6 flex flex-col justify-center">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 reveal gap-4">
+        <div>
+          <h2 class="text-3xl font-bold">Fitur Kursus</h2>
+          <p class="text-slate-600 mt-2 max-w-xl">Koleksi fitur yang membantu belajar lebih efektif — dirancang untuk pelajar semua jenjang.</p>
+        </div>
+
+        <!-- FILTER -->
+        <div class="filter-row mt-2 sm:mt-0">
+          <button class="filter-btn px-4 py-2 border rounded-lg text-slate-700" data-level="all">Semua</button>
+          <button class="filter-btn px-4 py-2 bg-blue-600 text-white rounded-lg" data-level="sd">SD</button>
+          <button class="filter-btn px-4 py-2 border rounded-lg text-slate-700" data-level="smp">SMP</button>
+          <button class="filter-btn px-4 py-2 border rounded-lg text-slate-700" data-level="sma">SMA</button>
+        </div>
+      </div>
+
+      <div id="cards" class="grid md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="sd">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">B</div>
+              <div>
+                <h3 class="font-semibold">Bilangan Pecahan</h3>
+                <p class="text-xs text-slate-400">SD</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">2 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Mendefinikan pembilang dan penyebut, mengoperasikan sebuah pecahan</p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 1 jam</div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="sd">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">B</div>
+              <div>
+                <h3 class="font-semibold">Bangun Datar</h3>
+                <p class="text-xs text-slate-400">SD</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">4 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Pengenalan Luas dan kelling bangun datar beserta ciri ciri nya</p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 2 jam</div>
+          </div>
+        </article>
+        
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="sd">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">P</div>
+              <div>
+                <h3 class="font-semibold">Perkalian dan Pembagian</h3>
+                <p class="text-xs text-slate-400">SD</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">2 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Mengenal dan memahami operasi perkalian dan pembagian </p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 2 jam</div>
+          </div>
+        </article>
+
+         <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="sd">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">B</div>
+              <div>
+                <h3 class="font-semibold">Bilangan Matematika</h3>
+                <p class="text-xs text-slate-400">SD</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">8 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Pengenalan mengenai klasifikasi jenis jenis bilangan matematika </p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 4 jam</div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="smp">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">B</div>
+              <div>
+                <h3 class="font-semibold">Bentuk Aljabar</h3>
+                <p class="text-xs text-slate-400">SMP</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">2 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Pengenalan komponen aljabar dan operasi aljabar</p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 2 jam</div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="smp">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">H</div>
+              <div>
+                <h3 class="font-semibold">Himpunan</h3>
+                <p class="text-xs text-slate-400">SMP</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">4 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Mengenal dan memahami himpunan dalam matematikar</p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 2 jam</div>
+          </div>
+        </article>
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="smp">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">B</div>
+              <div>
+                <h3 class="font-semibold">Bentuk Aljabar</h3>
+                <p class="text-xs text-slate-400">SMP</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">2 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Pengenalan komponen aljabar dan operasi aljabar</p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 2 jam</div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="sma">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">T</div>
+              <div>
+                <h3 class="font-semibold">Trigonometri</h3>
+                <p class="text-xs text-slate-400">SMA</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">12 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Sudut istimewa, identitas trigonometri, dan penerapan soal cerita.</p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 3 jam</div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="sma">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">S</div>
+              <div>
+                <h3 class="font-semibold">Statistika & Probabilitas</h3>
+                <p class="text-xs text-slate-400">SMA</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">10 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Pengolahan data, distribusi, peluang dasar, hingga interpretasi hasil.</p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 2.5 jam</div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-lg p-6 shadow-sm reveal card-hover" data-level="sma">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold">E</div>
+              <div>
+                <h3 class="font-semibold">Eksponen</h3>
+                <p class="text-xs text-slate-400">SMA</p>
+              </div>
+            </div>
+            <div class="text-right text-sm">
+              <div class="font-semibold">Gratis</div>
+              <div class="text-slate-400">10 modul</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm mb-4">Bilangan berpangkat dan sifat - sifat bilangan berpangkat</p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-sm text-blue-600 font-semibold">Lihat materi →</a>
+            <div class="text-xs text-slate-400">Durasi ~ 2.5 jam</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-8 bg-white">
+    <div class="max-w-7xl mx-auto px-6 text-center text-slate-500">
+      <p>© <span id="year"></span> Kursus Matematika Gratis — dibuat dengan ♥</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Elements
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    // Mobile toggle
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav').forEach(m => m.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => obs.observe(r));
+
+    // Active nav link logic using IntersectionObserver (highlight blue)
+    const sections = document.querySelectorAll('header[id], section[id]');
+    const menuLinks = document.querySelectorAll('#menu a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.getAttribute('id');
+        const link = document.querySelector('#menu a[href="#' + id + '"]');
+        if (entry.isIntersecting) {
+          document.querySelectorAll('#menu .nav-link').forEach(n => n.classList.remove('nav-active'));
+          if (link) link.classList.add('nav-active');
+        } else {
+          if (link) link.classList.remove('nav-active');
+        }
+      });
+    }, { threshold: 0.45 });
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // FILTER: event delegation so buttons always respond
+    const cards = document.querySelectorAll('#cards article');
+
+    function showLevel(level) {
+      cards.forEach(card => {
+        const levels = (card.getAttribute('data-level') || '').split(/\s+/);
+        if (level === 'all' || levels.includes(level)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // handle clicks on any filter-btn (delegation)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      // UI: toggle active style
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-blue-600','text-white');
+        b.classList.add('border','text-slate-700');
+      });
+      btn.classList.remove('border','text-slate-700');
+      btn.classList.add('bg-blue-600','text-white');
+
+      const level = btn.getAttribute('data-level') || 'all';
+      showLevel(level);
+      // if mobile, scroll a bit to bring cards into view (optional)
+      if (window.innerWidth < 640) {
+        const cardsContainer = document.getElementById('cards');
+        if (cardsContainer) cardsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    // set default: SD (like desain awal)
+    document.addEventListener('DOMContentLoaded', () => {
+      const defaultBtn = document.querySelector('.filter-btn[data-level="sd"]') || document.querySelector('.filter-btn[data-level="all"]');
+      if (defaultBtn) defaultBtn.click();
+      // set footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // Ensure anchor clicks close mobile menu
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
